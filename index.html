@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ledger — Business Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="welcome-section">
+    <h1 id="welcomeMessage"></h1>
+    
+</div>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-mark">
+    <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+      <rect x="4" y="4" width="48" height="48" rx="12" stroke="currentColor" stroke-width="2.5"/>
+      <path d="M17 28h22M28 17v22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="splash-word">Ledger</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 56 56" fill="none">
+            <rect x="4" y="4" width="48" height="48" rx="12" stroke="currentColor" stroke-width="4"/>
+            <path d="M17 28h22M28 17v22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-word">Ledger</span>
+      </div>
+      <button id="sidebarToggle" class="icon-btn" title="Collapse sidebar" aria-label="Collapse sidebar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <div class="nav-indicator" id="navIndicator"></div>
+      <button class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="12" width="7" height="9" rx="1.5" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="16" width="7" height="5" rx="1.5" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-page="tasks">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M9 11l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Tasks</span>
+      </button>
+      <button class="nav-item" data-page="hr">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 7.5a3 3 0 010 6M18.5 20c0-2.8-1.8-5.1-4-5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>HR</span>
+      </button>
+      <button class="nav-item" data-page="accounts">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2v20M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 3 5 3 5 1.1 5 3-2.2 3-5 3-5-1.1-5-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Accounts</span>
+      </button>
+      <button class="nav-item" data-page="notes">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 3.5h11L20 8v12.5a1 1 0 01-1 1H5a1 1 0 01-1-1v-16a1 1 0 011-1z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 3.5V8h4M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Notes</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V19.5a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H4.5a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H10a1.65 1.65 0 001-1.51V4.5a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V10a1.65 1.65 0 001.51 1h.09a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+        <span class="theme-toggle-track"><span class="theme-toggle-thumb"></span></span>
+        <span class="theme-toggle-label">Dark mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main id="main">
+    <header id="topbar">
+      <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="topbar-title">
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSubtitle">Your business, at a glance</p>
+      </div>
+      <div class="topbar-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="text" id="globalSearch" placeholder="Search everything…  (Ctrl+K)" autocomplete="off">
+        <kbd>⌘</kbd>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      <button class="btn btn-primary" id="quickAddBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        Quick Add
+      </button>
+    </header>
+
+    <div id="pages">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="stat-grid" id="statGrid"></div>
+
+        <div class="dash-columns">
+          <div class="dash-col-main">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Weekly Task Activity</h3>
+              </div>
+              <div class="panel-body">
+                <svg id="taskChart" viewBox="0 0 560 200" class="chart-svg"></svg>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Income vs Expenses</h3></div>
+              <div class="panel-body">
+                <svg id="moneyChart" viewBox="0 0 560 200" class="chart-svg"></svg>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><h3>Quick Add Task</h3></div>
+              <div class="panel-body">
+                <form id="quickTaskForm" class="quick-add-form">
+                  <input type="text" id="quickTaskTitle" placeholder="Add a task and press Enter…" required>
+                  <select id="quickTaskPriority">
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Low">Low</option>
+                  </select>
+                  <button type="submit" class="btn btn-primary">Add</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-col-side">
+            <div class="panel">
+              <div class="panel-head"><h3>Upcoming Deadlines</h3></div>
+              <div class="panel-body list-body" id="upcomingDeadlines"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Recent Notes</h3></div>
+              <div class="panel-body list-body" id="recentNotes"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Recent Activity</h3></div>
+              <div class="panel-body list-body" id="recentActivity"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section class="page" id="page-tasks">
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <input type="text" id="taskSearch" class="input-search" placeholder="Search tasks…">
+            <select id="taskFilterCategory"><option value="">All Categories</option><option>Sales</option><option>HR</option><option>Accounts</option><option>Personal</option><option>Office</option></select>
+            <select id="taskFilterPriority"><option value="">All Priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+            <select id="taskFilterStatus"><option value="">All Status</option><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+            <select id="taskSort">
+              <option value="dueDate">Sort: Due Date</option>
+              <option value="priority">Sort: Priority</option>
+              <option value="created">Sort: Created</option>
+              <option value="title">Sort: Title</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="addTaskBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            New Task
+          </button>
+        </div>
+        <div class="card-grid" id="taskGrid"></div>
+      </section>
+
+      <!-- HR -->
+      <section class="page" id="page-hr">
+        <div class="subtabs">
+          <button class="subtab active" data-subtab="employees">Employees</button>
+          <button class="subtab" data-subtab="recruitment">Recruitment Tracker</button>
+        </div>
+
+        <div class="subpage active" id="hr-employees">
+          <div class="toolbar">
+            <input type="text" id="employeeSearch" class="input-search" placeholder="Search employees…">
+            <button class="btn btn-primary" id="addEmployeeBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              Add Employee
+            </button>
+          </div>
+          <div class="card-grid" id="employeeGrid"></div>
+        </div>
+
+        <div class="subpage" id="hr-recruitment">
+          <div class="toolbar">
+            <input type="text" id="candidateSearch" class="input-search" placeholder="Search candidates…">
+            <button class="btn btn-primary" id="addCandidateBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              Add Candidate
+            </button>
+          </div>
+          <div class="kanban" id="recruitmentKanban"></div>
+        </div>
+      </section>
+
+      <!-- ACCOUNTS -->
+      <section class="page" id="page-accounts">
+        <div class="stat-grid stat-grid-4" id="accountStatGrid"></div>
+
+        <div class="subtabs">
+          <button class="subtab active" data-subtab="income">Income</button>
+          <button class="subtab" data-subtab="expense">Expenses</button>
+        </div>
+
+        <div class="subpage active" id="acc-income">
+          <div class="toolbar">
+            <input type="text" id="incomeSearch" class="input-search" placeholder="Search income…">
+            <button class="btn btn-primary" id="addIncomeBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              Add Income
+            </button>
+          </div>
+          <div class="table-wrap"><table class="data-table" id="incomeTable"><thead><tr><th>Date</th><th>Category</th><th>Source</th><th>Description</th><th>Amount</th><th></th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div class="subpage" id="acc-expense">
+          <div class="toolbar">
+            <input type="text" id="expenseSearch" class="input-search" placeholder="Search expenses…">
+            <button class="btn btn-primary" id="addExpenseBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              Add Expense
+            </button>
+          </div>
+          <div class="table-wrap"><table class="data-table" id="expenseTable"><thead><tr><th>Date</th><th>Category</th><th>Source</th><th>Description</th><th>Amount</th><th></th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- NOTES -->
+      <section class="page" id="page-notes">
+        <div class="toolbar">
+          <input type="text" id="noteSearch" class="input-search" placeholder="Search notes…">
+          <button class="btn btn-primary" id="addNoteBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            New Note
+          </button>
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="settings-grid">
+          <div class="panel">
+            <div class="panel-head"><h3>Appearance</h3></div>
+            <div class="panel-body">
+              <div class="setting-row">
+                <div><strong>Theme</strong><p>Switch between light and dark mode</p></div>
+                <button id="settingsThemeToggle" class="theme-toggle">
+                  <span class="theme-toggle-track"><span class="theme-toggle-thumb"></span></span>
+                  <span class="theme-toggle-label">Dark mode</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Data Backup</h3></div>
+            <div class="panel-body">
+              <div class="setting-row">
+                <div><strong>Export data</strong><p>Download all your data as a JSON backup file</p></div>
+                <button class="btn btn-secondary" id="exportDataBtn">Export JSON</button>
+              </div>
+              <div class="setting-row">
+                <div><strong>Import data</strong><p>Restore from a previously exported JSON backup</p></div>
+                <label class="btn btn-secondary" for="importDataInput">Import JSON</label>
+                <input type="file" id="importDataInput" accept="application/json" hidden>
+              </div>
+              <div class="setting-row">
+                <div><strong>Clear all data</strong><p>Permanently erase everything stored in this browser</p></div>
+                <button class="btn btn-danger" id="clearDataBtn">Clear Data</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Storage</h3></div>
+            <div class="panel-body">
+              <div class="storage-bar"><div class="storage-bar-fill" id="storageBarFill"></div></div>
+              <p id="storageText">Calculating…</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>About Ledger</h3></div>
+            <div class="panel-body">
+              <p>Ledger is an offline-first business tracker for tasks, HR, accounts and notes. Version 1.0.0.</p>
+              <p class="muted">All data is stored locally in this browser. Nothing leaves your device.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div id="sidebarScrim"></div>
+
+<!-- GENERIC MODAL -->
+<div id="modalOverlay" class="modal-overlay">
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle">Title</h3>
+      <button class="icon-btn" id="modalClose" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div id="confirmOverlay" class="modal-overlay">
+  <div class="modal modal-sm" id="confirmModal" role="alertdialog" aria-modal="true">
+    <div class="modal-body">
+      <div class="confirm-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p id="confirmMessage">This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" id="confirmCancel">Cancel</button>
+        <button class="btn btn-danger" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toastStack"></div>
+
+<script src="gsap.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
